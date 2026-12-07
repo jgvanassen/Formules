@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulebouwer – natuurkunde</title>
+<meta name="description" content="Oefen met het ombouwen van natuurkundeformules: meerkeuze en slepen.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>">
+<style>
+:root{--bg1:#e6fbf3;--bg2:#e8ecff;--card:#fff;--tx:#1b2440;--mut:#586184;--pri:#0f9d8a;--pri2:#3b6cf6;--ok:#13a65b;--okbg:#dcf8e8;--badbg:#ffe4e5;--line:#d9e0f3;--hint:#fff4cc;--tile:#eef2ff}
+@media(prefers-color-scheme:dark){:root{--bg1:#0f2a2b;--bg2:#171a3a;--card:#1c2246;--tx:#eef0ff;--mut:#a3aad1;--line:#363d6d;--okbg:#10382a;--badbg:#44202a;--hint:#44390f;--tile:#2b3366}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:linear-gradient(135deg,var(--bg1),var(--bg2)) fixed;padding:16px}
+main{max-width:680px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:1.45rem;margin:0}h1 span{display:inline-block;animation:sp 4s ease-in-out infinite}@keyframes sp{50%{transform:rotate(20deg) scale(1.15)}}
+.stats{display:flex;gap:8px}.pill{background:var(--card);border-radius:99px;padding:4px 14px;font-weight:700;box-shadow:0 2px 8px #0001}
+.card{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 8px 28px #20408022;margin-bottom:14px}
+h2{margin:0 0 8px;font-size:1.2rem}.mut{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+button{font:inherit;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--tx);border-radius:14px;padding:8px 14px;transition:transform .12s}
+button:hover:not(:disabled){transform:translateY(-2px)}button:focus-visible,.tile:focus-visible{outline:3px solid var(--pri2);outline-offset:2px}
+.chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:700}
+.go{background:linear-gradient(90deg,var(--pri),var(--pri2));color:#fff;border:0;font-weight:800;font-size:1.1rem;padding:12px 26px;border-radius:16px;box-shadow:0 6px 16px #3b6cf655}
+.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:6px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb347,#ff5f8f);transition:width .4s}
+.tag{display:inline-block;background:var(--line);border-radius:99px;padding:2px 12px;font-size:.9rem;font-weight:700}
+.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#ask{text-align:center;margin:14px 0 0;font-size:1.1rem}
+.m,.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif}
+.eq{font-size:clamp(1.5rem,6vw,2.1rem);text-align:center;margin:6px 0 10px;background:var(--tile);border-radius:16px;padding:10px;overflow-x:auto}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.2}
+.fr>span:first-child{border-bottom:.08em solid currentColor;padding:0 .2em}.fr>span:last-child{padding:0 .2em}
+.rb{border-top:.08em solid currentColor;padding:0 .1em;margin-left:.05em}
+sub,sup{font-size:.6em;line-height:0}
+.leg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:.85rem;margin-bottom:12px}
+.leg span{background:var(--line);border-radius:99px;padding:1px 10px}.leg b{font-family:Georgia,serif;font-size:1.05em}
+#mc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){#mc{grid-template-columns:1fr}}
+.opt{font-size:1.35rem;min-height:4.2em;display:flex;align-items:center;justify-content:center;gap:.5em;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.opt i{font:700 .7em system-ui;background:var(--line);border-radius:50%;width:1.7em;height:1.7em;display:grid;place-items:center}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:#e5484d;opacity:.7}
+.zone,.tray{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:3.6em;padding:8px;border-radius:16px}
+.zone{border:3px dashed var(--pri);flex:1;min-width:0}.tray{background:var(--tile);margin-top:12px;justify-content:center}
+.ph{color:var(--mut);font-size:.9rem;padding:0 6px}
+.lhsrow{display:flex;gap:10px;align-items:center}#lhs{font-size:1.7rem;font-family:Georgia,serif;white-space:nowrap}
+.tile{display:inline-flex;min-width:2.4em;height:2.5em;align-items:center;justify-content:center;padding:0 .6em;border-radius:12px;background:var(--card);border:2px solid var(--pri2);font:1.3rem "Cambria Math",Georgia,serif;cursor:grab;touch-action:none;user-select:none;box-shadow:0 3px 0 var(--pri2)}
+.tile.op{border-color:var(--pri);box-shadow:0 3px 0 var(--pri);background:var(--okbg)}.tile.dim{opacity:.3}
+.ghost{position:fixed;z-index:99;pointer-events:none;transform:rotate(-4deg) scale(1.1);cursor:grabbing}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.fb{margin-top:14px;padding:12px 16px;border-radius:14px;min-height:3em}.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}.fb.hint{background:var(--hint)}
+.fb .eq{font-size:1.3rem;background:none;padding:4px;margin:4px 0 0;text-align:left}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.big{font-size:3.2rem;text-align:center}.sc{font-size:1.8rem;font-weight:800;text-align:center}
+.cf{position:fixed;top:-2rem;font-size:1.6rem;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}footer{text-align:center;font-size:.85rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<header><h1><span>🧩</span> Formulebouwer</h1>
+<div class="stats"><div class="pill" title="Punten">⭐ <span id="pt">0</span></div><div class="pill" title="Goed op rij">🔥 <span id="st">0</span></div></div></header>
+
+<section id="start" class="card">
+ <h2>Hoe wil je oefenen?</h2>
+ <div class="chips" id="modes" role="group" aria-label="Modus">
+  <button class="chip" data-m="mc">🎯 Meerkeuze</button><button class="chip" data-m="drag">🧩 Slepen</button></div>
+ <p class="mut" id="mdesc"></p>
+ <h2>Kies een niveau</h2>
+ <div class="chips" id="lvls" role="group" aria-label="Niveau">
+  <button class="chip" data-l="1">🌱 1 · Starter</button><button class="chip" data-l="2">🔥 2 · Gevorderd</button>
+  <button class="chip" data-l="3">⚡ 3 · Uitdager</button><button class="chip" data-l="4">👑 4 · Expert</button></div>
+ <p class="mut" id="ldesc"></p>
+ <button class="go" id="go">Start ronde ▶</button>
+ <p class="mut" id="best"></p>
+</section>
+
+<section id="game" class="card" hidden>
+ <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+ <div class="top"><span class="tag" id="vnr"></span><span class="tag" id="vname"></span></div>
+ <p id="ask"></p><div class="eq" id="eq"></div><div class="leg" id="leg"></div>
+ <div id="mc"></div>
+ <div id="dnd" hidden>
+  <div class="lhsrow"><span id="lhs"></span><div class="zone" id="zone" aria-label="Jouw formule"></div></div>
+  <div class="tray" id="tray" aria-label="Beschikbare onderdelen"></div>
+  <p class="mut" style="text-align:center;font-size:.85rem;margin:8px 0 0">Sleep de onderdelen naar het vak, of tik erop. Gebruik haakjes bij een breuk met meer dan één onderdeel.</p>
+ </div>
+ <div class="row"><button class="go" id="chk">Controleer</button><button id="clr">↺ Wis</button><button id="hnt">💡 Hint</button><button id="nxt" hidden>Volgende ▶</button></div>
+ <div class="fb" id="fb" role="status" aria-live="polite"></div>
+</section>
+
+<section id="end" class="card" hidden>
+ <div class="big" id="emo"></div><div class="sc" id="res"></div>
+ <p class="mut" id="msg" style="text-align:center"></p>
+ <div class="row"><button class="go" id="again">Nog een ronde ▶</button><button id="home">Andere instellingen</button></div>
+</section>
+<footer>Werkt volledig in je browser · Geen account, geen internet nodig na het laden</footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+/* ---------- formules: [niveau, naam, vergelijking, betekenis letters, oplossingen per variabele] ---------- */
+var D=[
+[1,'Gemiddelde snelheid','v = s/t','v:snelheid (m/s)|s:afstand (m)|t:tijd (s)',{s:'v*t',t:'s/v'}],
+[1,'Dichtheid','rho = m/V','rho:dichtheid (kg/m³)|m:massa (kg)|V:volume (m³)',{m:'rho*V',V:'m/rho'}],
+[1,'Tweede wet van Newton','F_res = m*a','F_res:resulterende kracht (N)|m:massa (kg)|a:versnelling (m/s²)',{m:'F_res/a',a:'F_res/m'}],
+[1,'Wet van Ohm','U = I*R','U:spanning (V)|I:stroomsterkte (A)|R:weerstand (Ω)',{I:'U/R',R:'U/I'}],
+[1,'Druk','p = F/A','p:druk (Pa)|F:kracht (N)|A:oppervlakte (m²)',{F:'p*A',A:'F/p'}],
+[1,'Zwaartekracht','F_z = m*g','F_z:zwaartekracht (N)|m:massa (kg)|g:valversnelling (m/s²)',{m:'F_z/g',g:'F_z/m'}],
+[1,'Arbeid','W = F*s','W:arbeid (J)|F:kracht (N)|s:afstand (m)',{F:'W/s',s:'W/F'}],
+[1,'Elektrische energie','E = P*t','E:energie (J)|P:vermogen (W)|t:tijd (s)',{P:'E/t',t:'E/P'}],
+[1,'Elektrisch vermogen','P = U*I','P:vermogen (W)|U:spanning (V)|I:stroomsterkte (A)',{U:'P/I',I:'P/U'}],
+[1,'Stroomsterkte','I = Q/t','I:stroomsterkte (A)|Q:lading (C)|t:tijd (s)',{Q:'I*t',t:'Q/I'}],
+[1,'Fotonenergie','E_f = h*f','E_f:fotonenergie (J)|h:constante van Planck|f:frequentie (Hz)',{h:'E_f/f',f:'E_f/h'}],
+[1,'Veerkracht','F_v = C*u','F_v:veerkracht (N)|C:veerconstante (N/m)|u:uitrekking (m)',{C:'F_v/u',u:'F_v/C'}],
+[2,'Zwaarte-energie','E_z = m*g*h','E_z:zwaarte-energie (J)|m:massa (kg)|g:valversnelling (m/s²)|h:hoogte (m)',{m:'E_z/(g*h)',g:'E_z/(m*h)',h:'E_z/(m*g)'}],
+[2,'Warmte','Q = m*c*DT','Q:warmte (J)|m:massa (kg)|c:soortelijke warmte|DT:temperatuurverandering (K)',{m:'Q/(c*DT)',c:'Q/(m*DT)',DT:'Q/(m*c)'}],
+[2,'Druk in een vloeistof','p = rho*g*h','p:druk (Pa)|rho:dichtheid (kg/m³)|g:valversnelling (m/s²)|h:diepte (m)',{rho:'p/(g*h)',g:'p/(rho*h)',h:'p/(rho*g)'}],
+[2,'Opwaartse kracht','F_opw = rho*g*V','F_opw:opwaartse kracht (N)|rho:dichtheid vloeistof|g:valversnelling (m/s²)|V:ondergedompeld volume (m³)',{rho:'F_opw/(g*V)',g:'F_opw/(rho*V)',V:'F_opw/(rho*g)'}],
+[2,'Weerstand van een draad','R = rho*l/A','R:weerstand (Ω)|rho:soortelijke weerstand|l:lengte (m)|A:doorsnede (m²)',{rho:'R*A/l',l:'R*A/rho',A:'rho*l/R'}],
+[2,'Eindsnelheid','v_e = v_b + a*t','v_e:eindsnelheid (m/s)|v_b:beginsnelheid (m/s)|a:versnelling (m/s²)|t:tijd (s)',{v_b:'v_e-a*t',a:'(v_e-v_b)/t',t:'(v_e-v_b)/a'}],
+[2,'Rendement','eta = P_n/P_in*100','eta:rendement (%)|P_n:nuttig vermogen (W)|P_in:toegevoerd vermogen (W)',{P_n:'eta*P_in/100',P_in:'P_n*100/eta'}],
+[2,'Vermogen','P = DE/Dt','P:vermogen (W)|DE:energie (J)|Dt:tijd (s)',{DE:'P*Dt',Dt:'DE/P'}],
+[3,'Kinetische energie','E_k = ½*m*v^2','E_k:kinetische energie (J)|m:massa (kg)|v:snelheid (m/s)',{m:'2*E_k/v^2',v:'sqrt(2*E_k/m)'}],
+[3,'Vermogen (spanning)','P = U^2/R','P:vermogen (W)|U:spanning (V)|R:weerstand (Ω)',{U:'sqrt(P*R)',R:'U^2/P'}],
+[3,'Vermogen (stroom)','P = I^2*R','P:vermogen (W)|I:stroomsterkte (A)|R:weerstand (Ω)',{I:'sqrt(P/R)',R:'P/I^2'}],
+[3,'Middelpuntzoekende kracht','F_mpz = m*v^2/r','F_mpz:kracht (N)|m:massa (kg)|v:snelheid (m/s)|r:straal (m)',{m:'F_mpz*r/v^2',v:'sqrt(F_mpz*r/m)',r:'m*v^2/F_mpz'}],
+[3,'Baansnelheid','v = 2*pi*r/T','v:snelheid (m/s)|r:straal (m)|T:omlooptijd (s)',{r:'v*T/(2*pi)',T:'2*pi*r/v'}],
+[3,'Slinger','T = 2*pi*sqrt(l/g)','T:trillingstijd (s)|l:lengte (m)|g:valversnelling (m/s²)',{l:'g*T^2/(4*pi^2)',g:'4*pi^2*l/T^2'}],
+[3,'Lenzenformule','1/f = 1/v + 1/b','f:brandpuntsafstand (m)|v:voorwerpsafstand (m)|b:beeldafstand (m)',{f:'1/(1/v+1/b)',v:'1/(1/f-1/b)',b:'1/(1/f-1/v)'}],
+[3,'Serieschakeling','U = I*(R_1 + R_2)','U:spanning (V)|I:stroomsterkte (A)|R_1:weerstand 1 (Ω)|R_2:weerstand 2 (Ω)',{I:'U/(R_1+R_2)',R_1:'U/I-R_2',R_2:'U/I-R_1'}],
+[3,'Valsnelheid','v = sqrt(2*g*h)','v:snelheid (m/s)|g:valversnelling (m/s²)|h:valhoogte (m)',{g:'v^2/(2*h)',h:'v^2/(2*g)'}],
+[4,'Gravitatiewet','F_g = G*m*M/r^2','F_g:gravitatiekracht (N)|G:gravitatieconstante|m:massa 1 (kg)|M:massa 2 (kg)|r:afstand (m)',{G:'F_g*r^2/(m*M)',m:'F_g*r^2/(G*M)',M:'F_g*r^2/(G*m)',r:'sqrt(G*m*M/F_g)'}],
+[4,'Wet van Coulomb','F_el = f*q_1*q_2/r^2','F_el:elektrische kracht (N)|f:constante van Coulomb|q_1:lading 1 (C)|q_2:lading 2 (C)|r:afstand (m)',{f:'F_el*r^2/(q_1*q_2)',q_1:'F_el*r^2/(f*q_2)',q_2:'F_el*r^2/(f*q_1)',r:'sqrt(f*q_1*q_2/F_el)'}],
+[4,'Gaswet','p*V = n*R*T','p:druk (Pa)|V:volume (m³)|n:hoeveelheid gas (mol)|R:gasconstante|T:temperatuur (K)',{p:'n*R*T/V',V:'n*R*T/p',n:'p*V/(R*T)',R:'p*V/(n*T)',T:'p*V/(n*R)'}],
+[4,'Warmte met temperaturen','Q = m*c*(T_e - T_b)','Q:warmte (J)|m:massa (kg)|c:soortelijke warmte|T_e:eindtemperatuur|T_b:begintemperatuur',{m:'Q/(c*(T_e-T_b))',c:'Q/(m*(T_e-T_b))',T_e:'Q/(m*c)+T_b',T_b:'T_e-Q/(m*c)'}],
+[4,'Druk op diepte','p = p_0 + rho*g*h','p:totale druk (Pa)|p_0:druk aan het oppervlak (Pa)|rho:dichtheid (kg/m³)|g:valversnelling (m/s²)|h:diepte (m)',{p_0:'p-rho*g*h',rho:'(p-p_0)/(g*h)',g:'(p-p_0)/(rho*h)',h:'(p-p_0)/(rho*g)'}],
+[4,'Algemene gaswet','p_1*V_1/T_1 = p_2*V_2/T_2','p_1:druk 1|V_1:volume 1|T_1:temperatuur 1 (K)|p_2:druk 2|V_2:volume 2|T_2:temperatuur 2 (K)',{p_1:'p_2*V_2*T_1/(T_2*V_1)',V_1:'p_2*V_2*T_1/(T_2*p_1)',T_1:'p_1*V_1*T_2/(p_2*V_2)',p_2:'p_1*V_1*T_2/(T_1*V_2)',V_2:'p_1*V_1*T_2/(T_1*p_2)',T_2:'p_2*V_2*T_1/(p_1*V_1)'}]
+];
+
+/* ---------- uitdrukkingen: parser, rekenen, weergave ---------- */
+function tk(s){var t=s.match(/\d+(?:\.\d+)?|½|sqrt|[A-Za-z]+(?:_[A-Za-z0-9]+)?|[-+*\/^()]/g)||[];if(t.join('')!==s.replace(/\s/g,''))throw 0;return t}
+function P(src){var T=tk(src),i=0;
+ function pk(){return T[i]}function nx(){return T[i++]}
+ function ex(){var a=tm(),o;while(pk()==='+'||pk()==='-'){o=nx();a={o:o,a:a,b:tm()}}return a}
+ function tm(){var a=fc(),o;while(pk()==='*'||pk()==='/'){o=nx();a={o:o,a:a,b:fc()}}return a}
+ function fc(){var a=pr();while(pk()==='^'){nx();if(nx()!=='2')throw 0;a={o:'^',a:a}}return a}
+ function pr(){var t=nx(),a;if(t===undefined)throw 0;
+  if(t==='('){a=ex();if(nx()!==')')throw 0;return a}
+  if(t==='sqrt'){if(nx()!=='(')throw 0;a=ex();if(nx()!==')')throw 0;return{o:'r',a:a}}
+  if(/^\d/.test(t))return{c:Number(t),h:t,s:t};if(t==='½')return{c:.5,h:'½',s:t};if(t==='pi')return{c:Math.PI,h:'π',s:'pi'};
+  if(/^[A-Za-z]/.test(t))return{v:t};throw 0}
+ var r=ex();if(i<T.length)throw 0;return r}
+function ev(n,V){if(n.c!==undefined)return n.c;if(n.v)return V[n.v];var a=ev(n.a,V);if(n.o==='^')return a*a;if(n.o==='r')return Math.sqrt(a);var b=ev(n.b,V);return n.o==='+'?a+b:n.o==='-'?a-b:n.o==='*'?a*b:a/b}
+function vars(n,o){o=o||{};if(n.v)o[n.v]=1;if(n.a)vars(n.a,o);if(n.b)vars(n.b,o);return o}
+function eqv(a,b){var k=Object.keys(vars(b,vars(a)));for(var t=0;t<5;t++){var V={};k.forEach(function(x){V[x]=1.5+Math.random()*4});var x=ev(a,V),y=ev(b,V);if(!isFinite(x)||!isFinite(y)||Math.abs(x-y)>1e-9*Math.max(1,Math.abs(y)))return false}return true}
+var SYM={rho:'ρ',eta:'η',DT:'ΔT',DE:'ΔE',Dt:'Δt'};
+function sym(n){var p=n.split('_'),b=SYM[p[0]]||p[0];return p[1]?b+'<sub>'+p[1]+'</sub>':b}
+function sum(n){return n.o==='+'||n.o==='-'}
+function H(n){
+ if(n.c!==undefined)return n.h;if(n.v)return sym(n.v);
+ var a=H(n.a),o=n.o,pa=function(x){return sum(x)?'('+H(x)+')':H(x)};
+ if(o==='r')return '<span class="rt">√<span class="rb">'+a+'</span></span>';
+ if(o==='^')return (/[-+*\/]/.test(n.a.o||'')?'('+a+')':a)+'<sup>2</sup>';
+ if(o==='/')return '<span class="fr"><span>'+a+'</span><span>'+H(n.b)+'</span></span>';
+ if(o==='*')return pa(n.a)+'·'+pa(n.b);
+ return a+(o==='+'?' + ':' − ')+(o==='-'?pa(n.b):H(n.b));
+}
+/* lineaire onderdelen voor de slepen-modus */
+var OPH={'*':'×','/':'÷','+':'+','-':'−'};
+function T(s,h,op){return{s:s,h:h,op:!!op}}
+function W(x,need){return need?[T('(','(',1)].concat(L(x),[T(')',')',1)]):L(x)}
+function leaf(x){return x.v||x.c!==undefined}
+function L(n){
+ if(n.c!==undefined)return[T(n.s,n.h)];if(n.v)return[T(n.v,sym(n.v))];
+ if(n.o==='r')return[T('sqrt(','√(',1)].concat(L(n.a),[T(')',')',1)]);
+ if(n.o==='^')return W(n.a,!leaf(n.a)).concat([T('^2','²',1)]);
+ var op=T(n.o,OPH[n.o],1);
+ if(n.o==='+')return L(n.a).concat([op],L(n.b));
+ if(n.o==='-')return L(n.a).concat([op],W(n.b,sum(n.b)));
+ if(n.o==='*')return W(n.a,sum(n.a)).concat([op],W(n.b,sum(n.b)));
+ return W(n.a,sum(n.a)).concat([op],W(n.b,!leaf(n.b)&&n.b.o!=='^'&&n.b.o!=='r'));
+}
+function key(n){return L(n).map(function(t){return t.s}).join(' ')}
+
+/* ---------- foute antwoorden (meerkeuze) ---------- */
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function nodes(n,a){a=a||[];a.push(n);if(n.a)nodes(n.a,a);if(n.b)nodes(n.b,a);return a}
+function mutate(t,vs){
+ t=JSON.parse(JSON.stringify(t));var n=rnd(nodes(t)),r=Math.random(),x;
+ if(n.o==='+'||n.o==='-'||n.o==='*'||n.o==='/'){
+  if(r<.35)n.o=rnd({'*':['/','+'],'/':['*','-'],'+':['*','-'],'-':['+','*']}[n.o]);
+  else if(r<.7){x=n.a;n.a=n.b;n.b=x}
+  else if(n.o==='*'||n.o==='/'){x=rnd([n.a,n.b]);Object.keys(n).forEach(function(k){delete n[k]});Object.assign(n,x)}
+ }else if(n.o==='^'||n.o==='r'){x=n.a;Object.keys(n).forEach(function(k){delete n[k]});Object.assign(n,x)}
+ else if(n.v){if(r<.5){x={v:n.v};delete n.v;n.o='^';n.a=x}else n.v=rnd(vs)}
+ return t}
+function opts(q){
+ var out=[q.sol],seen={},vs=q.f.vars.filter(function(v){return v!==q.t});seen[key(q.sol)]=1;
+ for(var k=0;k<600&&out.length<4;k++){var m=mutate(q.sol,vs);if(Math.random()<.4)m=mutate(m,vs);
+  var kk=key(m);if(seen[kk]||eqv(m,q.sol))continue;seen[kk]=1;out.push(m)}
+ return shuffle(out)}
+
+/* ---------- hint: eerste stap ---------- */
+function path(n,v){if(n.v===v)return[n];if(n.c!==undefined||n.v)return null;var p=(n.a&&path(n.a,v))||(n.b&&path(n.b,v));return p?[n].concat(p):null}
+function hintTxt(f,t){
+ var p=path(f.L,t)||path(f.R,t);if(!p||p.length<2)return '';
+ var n=p[0],left=n.a===p[1],o=left?n.b:n.a,O=o?H(o):'',S=sym(t);
+ var s={'*':'Deel beide kanten van de formule door '+O+'.','/':left?'Vermenigvuldig beide kanten met '+O+'.':'Vermenigvuldig beide kanten met '+S+', zodat '+S+' niet meer onder de streep staat.',
+  '+':'Trek '+O+' aan beide kanten af.','-':left?'Tel '+O+' aan beide kanten op.':'Tel '+S+' aan beide kanten op.',
+  '^':'Haal het kwadraat weg met een wortel (√) aan beide kanten.','r':'Haal de wortel weg door beide kanten te kwadrateren.'}[n.o];
+ return 'Eerste stap: '+s+' Ga daarna op dezelfde manier verder.'}
+
+var F=D.map(function(d){var s=d[2].split(' = '),leg={},vs=[];
+ d[3].split('|').forEach(function(x){var i=x.indexOf(':');leg[x.slice(0,i)]=x.slice(i+1);vs.push(x.slice(0,i))});
+ return{lvl:d[0],name:d[1],L:P(s[0]),R:P(s[1]),leg:leg,vars:vs,sol:d[4]}});
+function mkQ(it){return{f:it.f,t:it.t,sol:P(it.f.sol[it.t]),hint:hintTxt(it.f,it.t)}}
+
+/* ---------- app ---------- */
+var $=function(s){return document.querySelector(s)};
+var N=8,KEY='formules-v1',mode='mc',lvl=1,punten=0,streak=0,bests={},G=null;
+var LD=['','Een bewerking: × of ÷. Formules met 3 letters.','Meer letters, breuken en optellen/aftrekken.','Kwadraten, wortels en formules met meer stappen.','De zwaarste: formules van minstens 5 letters.'];
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'{}');punten=sv.punten|0;bests=sv.bests||{};if(sv.mode)mode=sv.mode;if(sv.lvl)lvl=sv.lvl|0}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({punten:punten,bests:bests,mode:mode,lvl:lvl}))}catch(e){}}
+function show(id){['start','game','end'].forEach(function(x){$('#'+x).hidden=x!==id});window.scrollTo(0,0)}
+function stats(){$('#pt').textContent=punten;$('#st').textContent=streak}
+function menu(){
+ document.querySelectorAll('#modes .chip').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===mode)});
+ document.querySelectorAll('#lvls .chip').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.l===lvl)});
+ $('#mdesc').textContent=mode==='mc'?'Kies uit vier mogelijkheden de juiste omgebouwde formule.':'Bouw de omgebouwde formule zelf door de onderdelen op de juiste plek te slepen.';
+ var names=F.filter(function(f){return f.lvl===lvl}).map(function(f){return f.name});
+ $('#ldesc').textContent=LD[lvl]+' Formules: '+names.join(', ')+'.';
+ var b=bests[mode+lvl];$('#best').textContent=b!==undefined?'🏆 Beste ronde hier: '+b+' goed':'';stats()}
+$('#modes').onclick=function(e){var b=e.target.closest('button');if(b){mode=b.dataset.m;menu();save()}};
+$('#lvls').onclick=function(e){var b=e.target.closest('button');if(b){lvl=+b.dataset.l;menu();save()}};
+function fb(c,h){var f=$('#fb');f.className='fb '+c;f.innerHTML=h}
+function start(){
+ var pool=[];F.forEach(function(f){if(f.lvl===lvl)Object.keys(f.sol).forEach(function(t){pool.push({f:f,t:t})})});
+ shuffle(pool);pool=pool.slice(0,N);G={n:0,goed:0,pool:pool};streak=0;stats();show('game');next()}
+function next(){
+ var it=G.pool[G.n],q=G.q=mkQ(it),f=q.f;G.n++;G.tries=0;G.hint=false;G.done=false;
+ $('#vnr').textContent='Vraag '+G.n+' van '+G.pool.length;$('#vname').textContent=f.name;
+ $('#prog').style.width=((G.n-1)/G.pool.length*100)+'%';
+ $('#ask').innerHTML='Maak <b class="m">'+sym(q.t)+'</b> vrij:';
+ $('#eq').innerHTML=H(f.L)+' = '+H(f.R);
+ $('#leg').innerHTML=f.vars.map(function(v){return '<span><b>'+sym(v)+'</b> '+f.leg[v]+'</span>'}).join('');
+ $('#mc').hidden=mode!=='mc';$('#dnd').hidden=mode!=='drag';$('#chk').hidden=mode!=='drag';$('#clr').hidden=mode!=='drag';
+ $('#hnt').hidden=false;$('#nxt').hidden=true;fb('','');
+ if(mode==='mc'){G.opts=opts(q);
+  $('#mc').innerHTML=G.opts.map(function(o,i){return '<button class="opt" data-i="'+i+'"><i>'+'ABCD'[i]+'</i><span>'+sym(q.t)+' = '+H(o)+'</span></button>'}).join('')}
+ else{var tl=L(q.sol),used={};tl.forEach(function(t){used[t.s]=1});
+  var c=f.vars.filter(function(v){return!used[v]}).map(function(v){return T(v,sym(v))});
+  ['*','/','+','-'].forEach(function(o){if(!used[o])c.push(T(o,OPH[o],1))});
+  shuffle(c);tl=tl.concat(c.slice(0,lvl===4?2:lvl>1?1:0));shuffle(tl);
+  G.tray=tl.map(function(t,i){return{id:i,s:t.s,h:t.h,op:t.op}});G.ans=[];$('#lhs').innerHTML=sym(q.t)+' =';rd()}
+}
+function tileH(t){return '<span class="tile'+(t.op?' op':'')+'" tabindex="0" data-id="'+t.id+'">'+t.h+'</span>'}
+function rd(){$('#tray').innerHTML=G.tray.map(tileH).join('');$('#zone').innerHTML=G.ans.map(tileH).join('')||'<span class="ph">Sleep of tik hier de onderdelen</span>'}
+function mv(id,to,idx){var t;[G.tray,G.ans].forEach(function(a){var i=a.findIndex(function(x){return x.id===id});if(i>-1)t=a.splice(i,1)[0]});
+ if(!t)return;if(to==='ans')G.ans.splice(idx==null?G.ans.length:idx,0,t);else G.tray.push(t);rd()}
+function finish(ok,p){
+ G.done=true;$('#chk').hidden=true;$('#clr').hidden=true;$('#hnt').hidden=true;
+ var q=G.q,sol='<div class="eq">'+sym(q.t)+' = '+H(q.sol)+'</div>';
+ if(mode==='drag'){$('#tray').querySelectorAll('.tile').forEach(function(x){x.style.pointerEvents='none'})}
+ if(mode==='mc')document.querySelectorAll('.opt').forEach(function(b){b.disabled=true;if(eqv(G.opts[+b.dataset.i],q.sol))b.classList.add('ok')});
+ var nx=$('#nxt');nx.hidden=false;nx.textContent=G.n>=G.pool.length?'Bekijk resultaat 🏁':'Volgende ▶';nx.focus();
+ $('#prog').style.width=(G.n/G.pool.length*100)+'%';
+ fb(ok?'ok':'bad',ok?'✅ Goed! +'+p+' punten'+sol:'❌ Niet goed. Zo moet het:'+sol);stats();save()}
+function win(){var p=(G.hint||G.tries>1?5:10)+(G.tries===1?Math.min(streak,5):0);punten+=p;streak++;G.goed++;finish(true,p)}
+function lose(){streak=0;finish(false)}
+function wrong(){fb('bad shake','🤔 Nog niet goed. Probeer het nog een keer'+(G.hint?'.':' (of gebruik 💡).'))}
+$('#mc').onclick=function(e){var b=e.target.closest('.opt');if(!b||G.done||b.disabled)return;
+ G.tries++;if(eqv(G.opts[+b.dataset.i],G.q.sol)){b.classList.add('ok');win()}else{b.classList.add('bad');b.disabled=true;G.tries>=2?lose():wrong()}};
+function check(){
+ if(!G||G.done||mode!=='drag')return;G.tries++;var ok=false,bad=false;
+ try{ok=eqv(P(G.ans.map(function(t){return t.s}).join(' ')),G.q.sol)}catch(e){bad=true}
+ if(ok)return win();
+ if(G.tries>=2)return lose();
+ if(bad)fb('bad shake','🤔 Dit is nog geen geldige formule (kijk naar haakjes, tekens en of alles compleet is). Probeer opnieuw.');else wrong()}
+$('#chk').onclick=check;$('#clr').onclick=function(){if(G&&!G.done){G.tray=G.tray.concat(G.ans);G.ans=[];rd()}};
+$('#hnt').onclick=function(){if(!G||G.done)return;G.hint=true;fb('hint','💡 '+(G.q.hint||'Werk stap voor stap: wat staat er om de gevraagde letter heen?'))};
+$('#nxt').onclick=function(){G.n>=G.pool.length?end():next()};
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&G&&!$('#game').hidden){if(G.done)$('#nxt').click();else if(mode==='drag')check()}});
+/* slepen met muis én vinger; tikken verplaatst ook */
+var drag=null;
+$('#dnd').addEventListener('pointerdown',function(e){
+ var el=e.target.closest('.tile');if(!el||!G||G.done)return;e.preventDefault();
+ var r=el.getBoundingClientRect();drag={id:+el.dataset.id,el:el,x:e.clientX,y:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,moved:false,g:null};
+ document.addEventListener('pointermove',pm);document.addEventListener('pointerup',pu);document.addEventListener('pointercancel',pc)});
+function pm(e){if(!drag)return;
+ if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.moved=true;drag.g=drag.el.cloneNode(true);drag.g.classList.add('ghost');document.body.appendChild(drag.g);drag.el.classList.add('dim')}
+ if(drag.g){drag.g.style.left=(e.clientX-drag.ox)+'px';drag.g.style.top=(e.clientY-drag.oy)+'px'}}
+function pc(){if(!drag)return;if(drag.g)drag.g.remove();drag.el.classList.remove('dim');un();drag=null}
+function un(){document.removeEventListener('pointermove',pm);document.removeEventListener('pointerup',pu);document.removeEventListener('pointercancel',pc)}
+function pu(e){
+ if(!drag)return;var d=drag;drag=null;un();if(d.g)d.g.remove();
+ if(!d.moved){var inAns=G.ans.some(function(t){return t.id===d.id});mv(d.id,inAns?'tray':'ans');return}
+ var el=document.elementFromPoint(e.clientX,e.clientY),z=el&&el.closest('#zone');
+ if(z){var idx=0,ts=[].slice.call(z.querySelectorAll('.tile')).filter(function(x){return+x.dataset.id!==d.id});
+  for(var i=0;i<ts.length;i++){var r=ts[i].getBoundingClientRect();
+   if(e.clientY>r.bottom||(e.clientY>=r.top&&e.clientX>r.left+r.width/2))idx++;else break}
+  mv(d.id,'ans',idx)}
+ else if(el&&el.closest('#tray'))mv(d.id,'tray');else rd()}
+$('#dnd').addEventListener('keydown',function(e){var el=e.target.closest('.tile');
+ if(el&&(e.key===' '||e.key==='Enter')&&G&&!G.done){e.preventDefault();e.stopPropagation();var id=+el.dataset.id;mv(id,G.ans.some(function(t){return t.id===id})?'tray':'ans')}});
+
+function end(){
+ var g=G.goed,n=G.pool.length,f=g/n,k=mode+lvl;if(bests[k]===undefined||g>bests[k])bests[k]=g;save();
+ $('#emo').textContent=f>=.9?'🏆':f>=.7?'🎉':f>=.5?'👍':'💪';$('#res').textContent=g+' van '+n+' goed';
+ $('#msg').textContent=f>=.9?'Top! Je bouwt formules om als een pro.':f>=.7?'Goed gedaan! Nog even oefenen en het zit erin.':f>=.5?'Prima begin. Gebruik de hints voor de eerste stap.':'Blijven oefenen! Probeer eventueel een lager niveau.';
+ show('end');
+ if(f>=.7&&!matchMedia('(prefers-reduced-motion:reduce)').matches)for(var i=0;i<30;i++){var c=document.createElement('span');c.className='cf';c.textContent=rnd(['🎉','⭐','🧩','✨']);c.style.left=Math.random()*100+'vw';c.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(c);setTimeout(function(x){x.remove()},4500,c)}}
+$('#go').onclick=start;$('#again').onclick=start;$('#home').onclick=function(){menu();show('start')};
+menu();
+window.Formules={F:F,P:P,L:L,eqv:eqv,opts:opts,mkQ:mkQ,ev:ev,vars:vars,state:function(){return G},mv:mv};
+})();
+</script>
+</body>
+</html>
